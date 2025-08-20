@@ -1,0 +1,22 @@
+{
+  "name": "csv-generator-processor",
+  "version": "1.0.0",
+  "description": "Generador y procesador de archivos CSV con 1 millón de registros",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "dependencies": {
+    "csv-writer": "^1.6.0",
+    "csv-parser": "^3.0.0",
+    "moment": "^2.29.4"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "keywords": ["csv", "data-processing", "streams"],
+  "author": "",
+  "license": "MIT"
+}

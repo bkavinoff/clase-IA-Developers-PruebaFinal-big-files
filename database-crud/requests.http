@@ -1,0 +1,329 @@
+###
+# API de Tareas - Peticiones HTTP
+# Compatible con REST Client (VS Code) y otros clientes HTTP
+# Servidor: http://localhost:3000
+###
+
+### Variables
+@baseUrl = http://localhost:3000
+@apiUrl = {{baseUrl}}/api/tasks
+
+### 1. Verificar estado del servidor
+GET {{baseUrl}}/health
+Content-Type: application/json
+
+###
+
+### 2. Obtener documentación de la API
+GET {{baseUrl}}/docs
+Content-Type: application/json
+
+###
+
+### 3. Página principal
+GET {{baseUrl}}
+Content-Type: application/json
+
+###
+
+# =============================================================================
+# OPERACIONES CRUD DE TAREAS
+# =============================================================================
+
+### 4. Crear una nueva tarea
+POST {{apiUrl}}
+Content-Type: application/json
+
+{
+  "title": "Completar proyecto de IA",
+  "description": "Finalizar la aplicación CRUD de tareas con Express y MySQL",
+  "completed": false
+}
+
+###
+
+### 5. Crear otra tarea de ejemplo
+POST {{apiUrl}}
+Content-Type: application/json
+
+{
+  "title": "Escribir documentación",
+  "description": "Crear README y documentación completa de la API",
+  "completed": false
+}
+
+###
+
+### 6. Crear tarea completada
+POST {{apiUrl}}
+Content-Type: application/json
+
+{
+  "title": "Configurar Docker",
+  "description": "Configurar Docker Compose para MySQL",
+  "completed": true
+}
+
+###
+
+### 7. Crear tarea sin descripción
+POST {{apiUrl}}
+Content-Type: application/json
+
+{
+  "title": "Tarea sin descripción",
+  "completed": false
+}
+
+###
+
+### 8. Intentar crear tarea sin título (debería fallar)
+POST {{apiUrl}}
+Content-Type: application/json
+
+{
+  "description": "Esta tarea no tiene título y debería fallar",
+  "completed": false
+}
+
+###
+
+### 9. Obtener todas las tareas
+GET {{apiUrl}}
+Content-Type: application/json
+
+###
+
+### 10. Obtener tarea por ID (cambiar ID según necesario)
+GET {{apiUrl}}/1
+Content-Type: application/json
+
+###
+
+### 11. Obtener tarea que no existe (debería retornar 404)
+GET {{apiUrl}}/999
+Content-Type: application/json
+
+###
+
+### 12. Actualizar una tarea completa (cambiar ID según necesario)
+PUT {{apiUrl}}/1
+Content-Type: application/json
+
+{
+  "title": "Completar proyecto de IA - ACTUALIZADO",
+  "description": "Finalizar la aplicación CRUD con todas las funcionalidades",
+  "completed": true
+}
+
+###
+
+### 13. Actualizar solo el título
+PUT {{apiUrl}}/2
+Content-Type: application/json
+
+{
+  "title": "Escribir documentación - EN PROGRESO"
+}
+
+###
+
+### 14. Actualizar solo el estado
+PUT {{apiUrl}}/2
+Content-Type: application/json
+
+{
+  "completed": true
+}
+
+###
+
+### 15. Marcar tarea como completada (PATCH)
+PATCH {{apiUrl}}/2/complete
+Content-Type: application/json
+
+###
+
+### 16. Intentar actualizar tarea que no existe
+PUT {{apiUrl}}/999
+Content-Type: application/json
+
+{
+  "title": "Esta tarea no existe"
+}
+
+###
+
+# =============================================================================
+# OPERACIONES ESPECIALES
+# =============================================================================
+
+### 17. Obtener tareas completadas
+GET {{apiUrl}}/status/completed
+Content-Type: application/json
+
+###
+
+### 18. Obtener tareas pendientes
+GET {{apiUrl}}/status/pending
+Content-Type: application/json
+
+###
+
+### 19. Buscar tareas por título
+GET {{apiUrl}}/search?q=proyecto
+Content-Type: application/json
+
+###
+
+### 20. Buscar tareas por otro término
+GET {{apiUrl}}/search?q=documentación
+Content-Type: application/json
+
+###
+
+### 21. Buscar tareas con término que no existe
+GET {{apiUrl}}/search?q=inexistente
+Content-Type: application/json
+
+###
+
+### 22. Buscar sin parámetro (debería fallar)
+GET {{apiUrl}}/search
+Content-Type: application/json
+
+###
+
+# =============================================================================
+# ELIMINAR TAREAS
+# =============================================================================
+
+### 23. Eliminar una tarea (cambiar ID según necesario)
+DELETE {{apiUrl}}/3
+Content-Type: application/json
+
+###
+
+### 24. Intentar eliminar tarea que no existe
+DELETE {{apiUrl}}/999
+Content-Type: application/json
+
+###
+
+### 25. Verificar tareas restantes después de eliminación
+GET {{apiUrl}}
+Content-Type: application/json
+
+###
+
+# =============================================================================
+# CASOS DE PRUEBA ADICIONALES
+# =============================================================================
+
+### 26. Crear tarea con caracteres especiales
+POST {{apiUrl}}
+Content-Type: application/json
+
+{
+  "title": "Tarea con áéíóú ñ y símbolos !@#$%",
+  "description": "Descripción con emojis 🚀 📝 ✅ y caracteres especiales",
+  "completed": false
+}
+
+###
+
+### 27. Crear tarea con descripción muy larga
+POST {{apiUrl}}
+Content-Type: application/json
+
+{
+  "title": "Tarea con descripción extensa",
+  "description": "Esta es una descripción muy larga que incluye múltiples líneas y mucho texto para probar cómo maneja la base de datos contenido extenso. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+  "completed": false
+}
+
+###
+
+### 28. Actualizar con datos vacíos (debería fallar)
+PUT {{apiUrl}}/1
+Content-Type: application/json
+
+{
+}
+
+###
+
+### 29. Crear tarea con completed como string
+POST {{apiUrl}}
+Content-Type: application/json
+
+{
+  "title": "Tarea con completed como string",
+  "description": "Probar validación de tipos",
+  "completed": "true"
+}
+
+###
+
+### 30. Ruta inexistente (debería retornar 404)
+GET {{apiUrl}}/ruta/inexistente
+Content-Type: application/json
+
+###
+
+# =============================================================================
+# VERIFICACIONES FINALES
+# =============================================================================
+
+### 31. Estado final de todas las tareas
+GET {{apiUrl}}
+Content-Type: application/json
+
+###
+
+### 32. Conteo de tareas por estado
+GET {{apiUrl}}/status/completed
+Content-Type: application/json
+
+###
+
+### 33. Conteo de tareas pendientes
+GET {{apiUrl}}/status/pending
+Content-Type: application/json
+
+###
+
+### 34. Verificar estado del servidor al final
+GET {{baseUrl}}/health
+Content-Type: application/json
+
+###
+
+# =============================================================================
+# NOTAS DE USO
+# =============================================================================
+
+# 🔧 CONFIGURACIÓN:
+# 1. Asegúrate de que el servidor esté ejecutándose: npm start
+# 2. El servidor debe estar en http://localhost:3000
+# 3. Cambia los IDs en las peticiones según las tareas creadas
+
+# 📝 CÓMO USAR:
+# 1. En VS Code, instala la extensión "REST Client"
+# 2. Abre este archivo y haz clic en "Send Request" sobre cada petición
+# 3. Los resultados aparecerán en una nueva pestaña
+
+# 🧪 ORDEN SUGERIDO DE PRUEBAS:
+# 1. Verificar estado del servidor (requests 1-3)
+# 2. Crear tareas (requests 4-8)
+# 3. Leer tareas (requests 9-11)
+# 4. Actualizar tareas (requests 12-16)
+# 5. Operaciones especiales (requests 17-22)
+# 6. Eliminar tareas (requests 23-25)
+# 7. Casos adicionales (requests 26-34)
+
+# 💡 TIPS:
+# - Observa los códigos de respuesta HTTP
+# - Revisa los IDs generados para usar en peticiones posteriores
+# - Algunas peticiones están diseñadas para fallar (casos de error)
+# - Modifica los datos según tus necesidades de prueba
